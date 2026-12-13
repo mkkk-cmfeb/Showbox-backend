@@ -47,6 +47,11 @@ public class ShowService {
 			boolean condition1=show.getStartTime().isBefore(showExist.getEndTime());
 			boolean condition2=show.getEndTime().isAfter(showExist.getStartTime());
 			
+			if(condition1 && condition2) {
+				
+				throw new RuntimeException("Show time already booked on this time");
+			}
+			
 			
 		}
 		
