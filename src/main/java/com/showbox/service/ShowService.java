@@ -42,6 +42,13 @@ public class ShowService {
 		
 		List<Show> existingShows=showRepo.findByScreen_Id(req.getScreen_id());
 		
+		for(Show showExist:existingShows) {
+			
+			boolean condition1=show.getStartTime().isBefore(showExist.getEndTime());
+			boolean condition2=show.getEndTime().isAfter(showExist.getStartTime());
+			
+			
+		}
 		
 		
 	}	
