@@ -27,7 +27,7 @@ public class ShowService {
 		this.screenRepo=screenRepo;
 	}
 	
-	public void showAdd(ShowRequest req) {
+	public Show showAdd(ShowRequest req) {
 		
 		Movie mv=movieRepo.findById(req.getMovie_id()) .orElseThrow(() -> new RuntimeException("Movie not found"));
 		Screen scrn=screenRepo.findById(req.getScreen_id())   .orElseThrow(() -> new RuntimeException("Screen not found"));
@@ -55,6 +55,8 @@ public class ShowService {
 			
 		}
 		
+		showRepo.save(show);
 		
+		return show;
 	}	
 }
