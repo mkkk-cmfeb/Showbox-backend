@@ -50,13 +50,21 @@ public class ShowService {
 			if(condition1 && condition2) {
 				
 				throw new RuntimeException("Show time already booked on this time");
-			}
+			}	
+		}
+		
+		if(show.getStartTime().isAfter(show.getEndTime())) {
 			
-			
+			throw new RuntimeException("Invalid show timing");
 		}
 		
 		showRepo.save(show);
 		
 		return show;
-	}	
+	}
+	
+	public List<Show> showsPerScreen(Long id){
+		
+		return showRepo.findByScreen_Id(id);
+	}
 }

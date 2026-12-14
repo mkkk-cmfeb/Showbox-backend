@@ -11,4 +11,6 @@ public interface ShowRepository extends JpaRepository<Show,Long>{
 
 	
 	public List<Show> findByScreen_Id(Long screen_id);
+	
+	
 }
